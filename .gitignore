@@ -1,0 +1,32 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local demo / test artefacts
+scripts/.tmp/
+dev-server.log
+dev-server.err.log
+*.log
+
+# Large media kept in the project root (not part of the app)
+*.mp4
+*.wmv
+*.mov
+*.avi
+
+# Archived parallel build (reference only, never imported)
+_backup/
+
+# Editor / OS noise
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

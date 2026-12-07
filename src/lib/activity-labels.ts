@@ -1,0 +1,58 @@
+/**
+ * Shared audit-action labels — used by the admin audit trail
+ * (`/admin/security/audit`) and the member "আমার Activity" card (`/profile`).
+ */
+
+export const ACTION_LABELS: Record<string, string> = {
+  set_registration_open: 'Registration gate',
+  approve_registration: 'Application approved',
+  reject_registration: 'Application rejected',
+  request_resubmission: 'Resubmission requested',
+  registration_submitted: 'Application submitted',
+  suspend_account: 'Account suspended',
+  restore_account: 'Account restored',
+  deletion_requested: 'Deletion requested',
+  deletion_approved: 'Deletion approved',
+  deletion_rejected: 'Deletion rejected',
+  report_resolved: 'Report resolved',
+  report_dismissed: 'Report dismissed',
+  tag_renamed: 'Tag renamed',
+  tag_removed: 'Tag removed from posts',
+  category_added: 'Category added',
+  category_renamed: 'Category renamed',
+  category_removed: 'Category removed',
+  media_removed: 'Media removed from post',
+  setting_changed: 'Platform setting changed',
+  post_created: 'Post created',
+  post_published: 'Post published',
+  post_edited: 'Post edited',
+  post_updated: 'Post updated',
+  post_archived: 'Post archived',
+  post_unarchived: 'Post restored from archive',
+  archive_post: 'Post archived',
+  unarchive_post: 'Post restored from archive',
+  delete_post: 'Post deleted',
+  post_deleted: 'Post deleted',
+  post_saved: 'Post saved',
+  post_unsaved: 'Post removed from saved',
+  comment_created: 'Comment added',
+  comment_edited: 'Comment edited',
+  comment_deleted: 'Comment deleted',
+  profile_updated: 'Profile updated',
+  password_changed: 'Password changed',
+  privacy_updated: 'Privacy settings updated',
+  media_uploaded: 'Media uploaded',
+  media_replaced: 'Media replaced',
+  draft_saved: 'Draft saved',
+  draft_deleted: 'Draft deleted',
+  publish_blocked: 'Publish blocked (duplicate)',
+  rate_limited: 'Rate limit hit',
+  reaction_added: 'Reaction added',
+  reaction_changed: 'Reaction changed',
+  reaction_removed: 'Reaction removed',
+  reaction_blocked: 'Reaction blocked',
+  reaction_moderated: 'Reactions removed (moderation)',
+}
+
+export const actionLabelFor = (action: string): string =>
+  ACTION_LABELS[action] ?? action

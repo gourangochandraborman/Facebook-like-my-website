@@ -1,0 +1,245 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Inter', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces */
+  --color-canvas: #18191a;
+  --color-surface: #242526;
+  --color-surface-raised: #2b2d2f;
+  --color-surface-hover: #3a3b3c;
+  --color-line: #3e4042;
+
+  /* Text */
+  --color-ink: #e4e6eb;
+  --color-ink-muted: #b0b3b8;
+  --color-ink-subtle: #8a8d91;
+
+  /* Brand */
+  --color-brand: #1877f2;
+  --color-brand-hover: #166fe5;
+  --color-brand-soft: #263951;
+
+  /* Status */
+  --color-success: #31a24c;
+  --color-success-soft: #1f3b26;
+  --color-warning: #f7b928;
+  --color-warning-soft: #40331a;
+  --color-danger: #f02849;
+  --color-danger-soft: #421c23;
+  --color-info: #2dd4bf;
+
+  /* Shape */
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 12px 40px -8px rgb(0 0 0 / 0.7);
+
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-slide-up: slide-up 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pop-in: pop-in 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-brand) 45%, transparent);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-surface-hover);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}
+
+/* §35 Focus Indicators — intentionally UNLAYERED so the brand outline wins
+   over Tailwind's layered utilities and UA styles in every state. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* §17 — Landscape phones (short height): the player fills the available height
+   instead of forcing a 16:9 width that overflows off-screen. Portrait keeps 16:9. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .btl-stage-fit {
+    width: auto !important;
+    height: calc(100dvh - 64px);
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+  }
+}
+
+/* §35 — High Contrast Support (Windows High Contrast / WCAG 1.4.6/1.4.11).
+   Strengthen text + border tokens when the user asks for more contrast;
+   colors are never the sole carrier of meaning (icon + text labels everywhere). */
+@media (prefers-contrast: more) {
+  :root {
+    --color-ink: #ffffff;
+    --color-ink-muted: #dcdfe4;
+    --color-ink-subtle: #c6c9cf;
+    --color-line: #6d7178;
+    --color-surface-hover: #494b4e;
+    --color-brand: #4d9bff;
+    --color-brand-hover: #6fb1ff;
+    --color-success: #4cd373;
+    --color-warning: #ffd23e;
+    --color-danger: #ff5c7a;
+  }
+
+  :focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* §35 — Windows High Contrast (forced-colors). System palette wins; keep
+   focus indicators visible and borders meaningful in that mode. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* Emoji/icons keep their glyphs; don't flatten colored glyph images to a
+     single system color. */
+  .btl-rich img.btl-emoji {
+    forced-color-adjust: none;
+  }
+
+  /* Anything conveyed by a filled chip needs a visible border in forced-colors. */
+  [class*='rounded-full'][class*='bg-'] {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Rich Text Editor content + rendered feed cards */
+.btl-rich h1,
+.btl-rich h2,
+.btl-rich h3,
+.btl-rich h4,
+.btl-rich h5,
+.btl-rich h6 {
+  @apply font-bold text-ink;
+}
+.btl-rich h1 { @apply text-2xl mt-4 mb-2; }
+.btl-rich h2 { @apply text-xl mt-3.5 mb-2; }
+.btl-rich h3 { @apply text-lg mt-3 mb-1.5; }
+.btl-rich h4 { @apply text-base mt-3 mb-1; }
+.btl-rich h5 { @apply text-sm mt-2.5 mb-1 font-semibold; }
+.btl-rich h6 { @apply text-xs mt-2 mb-1 font-semibold uppercase tracking-wide text-ink-muted; }
+.btl-rich p { @apply leading-relaxed; }
+.btl-rich strong { @apply font-bold text-ink; }
+.btl-rich em { font-style: italic; }
+.btl-rich u { text-decoration: underline; text-underline-offset: 2px; }
+.btl-rich s { text-decoration: line-through; opacity: 0.8; }
+.btl-rich ul { @apply list-disc pl-6 space-y-1; }
+.btl-rich ol { @apply list-decimal pl-6 space-y-1; }
+.btl-rich blockquote {
+  @apply border-l-4 border-line pl-4 my-2 text-ink-muted italic;
+}
+.btl-rich pre {
+  @apply rounded-md border border-line bg-canvas px-3 py-2 my-2 text-[12px] leading-relaxed text-[#7ee2a0] font-mono overflow-x-auto;
+}
+.btl-rich code:not(pre code) {
+  @apply rounded border border-line bg-canvas px-1.5 py-0.5 text-[12px] font-mono text-[#c5f6d0];
+}
+.btl-rich hr { @apply border-line my-4; }
+.btl-rich a { @apply text-[#8ab4f8] underline underline-offset-2 hover:brightness-110; }
+.btl-rich a { overflow-wrap: anywhere; word-break: break-word; }
+.btl-rich p, .btl-rich li, .btl-rich blockquote, .btl-rich h1, .btl-rich h2, .btl-rich h3, .btl-rich h4, .btl-rich h5, .btl-rich h6 { overflow-wrap: break-word; word-break: break-word; }
+.btl-rich { overflow-wrap: anywhere; word-break: break-word; }
+/* Plain-text post bodies (Highlighted spans render raw <span> children). */
+.whitespace-pre-line { overflow-wrap: break-word; word-break: break-word; }
+.btl-rich code { overflow-wrap: anywhere; word-break: break-word; }
+.btl-rich img { @apply my-2 block h-auto max-w-full rounded-xl border border-line shadow-card; }
+/* Custom inline emoji — small, baseline-aligned, no frame (not a content image). */
+.btl-rich img.btl-emoji {
+  display: inline-block;
+  height: 1.25em;
+  width: auto;
+  max-width: none;
+  margin: 0 0.05em;
+  vertical-align: -0.18em;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.btl-rich > img.btl-emoji { @apply mt-0; }
+.btl-rich h1:first-child, .btl-rich h2:first-child, .btl-rich h3:first-child { @apply mt-0; }
+.btl-rich > * + * { @apply mt-1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
